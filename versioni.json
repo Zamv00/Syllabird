@@ -1,0 +1,430 @@
+{
+  "_info": "Note di aggiornamento del portale, dalla più recente. La prima versione è quella attuale. 0.x = beta; la 1.0 la decide l'utente. Voci: testo oppure {\"testo\": ..., \"issue\": N}.",
+  "versioni": [
+    {
+      "versione": "0.31.0",
+      "data": "2026-12-22",
+      "titolo": "Primo avvio e materia di esempio",
+      "aggiunte": [
+        { "testo": "Al primo avvio il portale chiede dove tenere i dati e crea la cartella; se quella scelta non si trova più lo spiega e ne fa indicare un'altra", "issue": 57 },
+        { "testo": "Dalla home vuota si aggiunge una materia di esempio per provare il portale, e poi si toglie con un clic", "issue": 58 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.30.0",
+      "data": "2026-12-22",
+      "titolo": "Cestino e backup",
+      "aggiunte": [
+        { "testo": "Gli appunti Markdown eliminati vanno nel cestino: si recuperano nella loro cartella, anche con Annulla subito dopo l'eliminazione", "issue": 59 },
+        { "testo": "Dalla home si scarica un backup: uno zip con materie, appunti e dati del portale, da usare anche per passare a un altro PC", "issue": 60 }
+      ],
+      "correzioni": [
+        { "testo": "Quando il portale rifiuta una richiesta il motivo arriva sempre alla pagina", "issue": 61 },
+        { "testo": "Nella home gli appunti Markdown contano tra gli appunti di una materia", "issue": 59 }
+      ]
+    },
+    {
+      "versione": "0.29.0",
+      "data": "2026-12-22",
+      "titolo": "Il programma si scrive nel portale",
+      "aggiunte": [
+        { "testo": "Il programma di una materia si crea e si modifica dalla sua pagina: aree, argomenti, ordine e parole da cercare negli appunti", "issue": 56 },
+        { "testo": "Si possono aggiungere molti argomenti insieme incollando un elenco", "issue": 56 },
+        { "testo": "Se per un argomento non scrivi le parole da cercare, il portale cerca il suo nome", "issue": 56 },
+        { "testo": "Test automatici del server e del Markdown, su dati inventati", "issue": 61 }
+      ],
+      "correzioni": [
+        { "testo": "Nella mappa concettuale del ripasso si vedono le formule", "issue": 62 }
+      ]
+    },
+    {
+      "versione": "0.28.3",
+      "data": "2026-12-22",
+      "titolo": "Materie nascoste, Markdown e navigazione",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Nella pagina di una materia nascosta funzionano scadenze, esportazione, preparazione e file", "issue": 52 },
+        { "testo": "Il repository GitHub scritto creando una materia viene salvato subito", "issue": 52 },
+        { "testo": "Nei link degli appunti si vedono codice e grassetto, e i link a un titolo (#titolo) portano a quel titolo", "issue": 53 },
+        { "testo": "Gli elenchi numerati partono dal numero scritto, e le caselle dentro una citazione si spuntano", "issue": 53 },
+        { "testo": "Indietro e Avanti del browser cambiano pagina", "issue": 54 },
+        { "testo": "Etichette dei file, numeri e avvisi si leggono meglio, soprattutto nel tema scuro", "issue": 54 },
+        { "testo": "Sugli schermi stretti i pulsanti della materia e del visualizzatore vanno a capo invece di uscire", "issue": 54 },
+        { "testo": "Con Tab si resta nella finestra aperta", "issue": 54 }
+      ]
+    },
+    {
+      "versione": "0.28.2",
+      "data": "2026-12-22",
+      "titolo": "Server più sicuro e affidabile",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Un sito aperto nel browser non può più far contattare al PC un altro computer tramite il portale, né leggere i file fingendosi il portale", "issue": 50 },
+        { "testo": "I file .js e .py si aprono in un editor: prima, con alcune impostazioni di Windows, venivano eseguiti", "issue": 50 },
+        { "testo": "La pagina può eseguire solo i suoi script e collegarsi solo a GitHub e Gemini", "issue": 50 },
+        { "testo": "La pagina non si apre più a metà o con molta lentezza: il server accetta tutte le richieste che arrivano insieme", "issue": 51 },
+        { "testo": "Due copie del portale non possono più usare la stessa porta", "issue": 51 },
+        { "testo": "Quando un'operazione o un file importato vengono rifiutati si legge il motivo, senza percorsi del PC", "issue": 51 }
+      ]
+    },
+    {
+      "versione": "0.28.1",
+      "data": "2026-12-22",
+      "titolo": "Appunti e note al sicuro",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Se Note.md cambia fuori dal portale mentre scrivi, il tuo testo resta e scegli quale versione tenere", "issue": 48 },
+        { "testo": "Chiudendo un appunto le ultime modifiche vengono sempre salvate; se il salvataggio non riesce il portale lo dice prima di chiudere", "issue": 48 },
+        { "testo": "Gli appunti si salvano fino a 2 MB, e se sono più grandi un messaggio lo spiega", "issue": 48 },
+        { "testo": "Un file Word rovinato non lascia più vuota tutta la pagina: resta nell'elenco e gli altri file si vedono", "issue": 49 },
+        { "testo": "Se il portale non risponde la pagina mostra un errore e un pulsante per riprovare", "issue": 49 }
+      ]
+    },
+    {
+      "versione": "0.28.0",
+      "data": "2026-12-22",
+      "titolo": "App e dati separati",
+      "aggiunte": [
+        { "testo": "I dati personali (materie, programmi, preparazione, libretto, descrizioni) stanno in .dati, accanto agli appunti e non più dentro l'app", "issue": 45 },
+        { "testo": "La cartella degli appunti si può scegliere con il file cartella-dati.txt, così l'app può stare in un'altra cartella", "issue": 45 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.27.0",
+      "data": "2026-12-17",
+      "titolo": "Stampa degli appunti",
+      "aggiunte": [
+        { "testo": "Pulsante Stampa nel visualizzatore degli appunti Word e Markdown: stampa solo l'appunto, con titolo e materia, sempre su sfondo bianco. Da lì si salva anche in PDF", "issue": 44 },
+        { "testo": "Anche Ctrl+P con un appunto aperto stampa solo l'appunto", "issue": 44 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.26.0",
+      "data": "2026-12-16",
+      "titolo": "Slide PowerPoint nel portale",
+      "aggiunte": [
+        { "testo": "Le slide .pptx si aprono nel visualizzatore: il testo slide per slide, con l'indice dei titoli e le note del relatore", "issue": 43 },
+        { "testo": "La ricerca trova anche il testo delle slide .pptx e indica la slide; con un clic si apre lì, con il termine evidenziato", "issue": 43 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.25.1",
+      "data": "2026-12-16",
+      "titolo": "Elenchi misti nei Word",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Un elenco puntato subito dopo uno numerato (o viceversa) resta separato, invece di continuare la numerazione, sia nel visualizzatore dei Word sia nella conversione in Markdown", "issue": 40 }
+      ]
+    },
+    {
+      "versione": "0.25.0",
+      "data": "2026-12-16",
+      "titolo": "Barra delle sezioni",
+      "aggiunte": [
+        { "testo": "Nella pagina della materia, una barra sotto il titolo porta con un clic a Programma, Appunti, Slide, Codice e repository; resta in alto mentre scorri ed evidenzia la sezione in cui ti trovi", "issue": 42 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.24.0",
+      "data": "2026-12-16",
+      "titolo": "Barre animate nel programma",
+      "aggiunte": [
+        { "testo": "Le barre delle aree in «Avanzamento del programma» si riempiono con un'animazione all'apertura della pagina, come anelli e scadenze", "issue": 41 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.23.0",
+      "data": "2026-12-16",
+      "titolo": "Word in Markdown",
+      "aggiunte": [
+        { "testo": "Pulsante «Converti in Markdown» nel visualizzatore dei Word: crea un appunto Markdown modificabile nel portale con titoli, elenchi, tabelle, link e immagini; il Word resta com'è", "issue": 35 },
+        { "testo": "Le formule di Word diventano LaTeX e si vedono con KaTeX; avvisi per ciò che non si può convertire (caselle di testo, SmartArt, celle unite)", "issue": 35 },
+        { "testo": "Negli appunti Markdown i caratteri preceduti da \\ (\\*, \\$, \\|…) restano testo, anche nelle celle delle tabelle", "issue": 35 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.22.0",
+      "data": "2026-12-16",
+      "titolo": "Syllabird",
+      "aggiunte": [
+        { "testo": "Il portale ha un nome: Syllabird. Compare nella barra laterale, nel titolo della scheda e nel calendario esportato", "issue": 39 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.21.0",
+      "data": "2026-12-16",
+      "titolo": "Ricerca nelle slide",
+      "aggiunte": [
+        { "testo": "La ricerca trova il testo anche nei PDF (slide e dispense), con il numero di pagina di ogni risultato", "issue": 37 },
+        { "testo": "Dal risultato il PDF si apre direttamente alla pagina giusta; in Firefox le parole cercate sono anche evidenziate", "issue": 37 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.20.1",
+      "data": "2026-12-16",
+      "titolo": "Testi più naturali",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Tolte le lineette lunghe dai testi del portale, dalle descrizioni dei capitoli e dal calendario esportato", "issue": 38 }
+      ]
+    },
+    {
+      "versione": "0.20.0",
+      "data": "2026-12-16",
+      "titolo": "Libretto",
+      "aggiunte": [
+        { "testo": "Pagina 🎓 Libretto: esiti con voto, lode e data (anche idoneità ed esami fuori dal portale), media ponderata, media aritmetica, base di laurea e CFU conseguiti verso la laurea", "issue": 34 },
+        { "testo": "Simulazione «se prendo…» sugli esami da sostenere: media e base si aggiornano subito con la differenza rispetto a oggi, senza toccare i voti veri", "issue": 34 },
+        { "testo": "Valore della lode, punti della base di laurea e CFU della laurea configurabili; l'esito compare anche nella pagina della materia", "issue": 34 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.19.0",
+      "data": "2026-12-16",
+      "titolo": "Scadenze nel calendario",
+      "aggiunte": [
+        { "testo": "Su ogni scadenza, «Aggiungi a Google Calendar» apre l'evento già compilato con titolo, data, ora e note", "issue": 36 },
+        { "testo": "«Esporta» in «Prossime scadenze» e in ogni materia: file .ics con le scadenze in arrivo e promemoria una settimana e un giorno prima, per Google Calendar, Outlook o il telefono", "issue": 36 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.18.0",
+      "data": "2026-12-15",
+      "titolo": "Note in un pannello laterale",
+      "aggiunte": [
+        { "testo": "Le note della materia si aprono in un pannello laterale dal pulsante 📝 Note, anche mentre leggi un file nel visualizzatore; si chiude con Esc o cliccando fuori", "issue": 33 },
+        { "testo": "Pallino con le cose ancora da fare (- [ ] non spuntate) sul pulsante delle note e sulla scheda della materia in home", "issue": 33 },
+        { "testo": "Intestazione della materia più compatta: Importa e Apri cartella diventano icone, come il cestino", "issue": 33 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.17.0",
+      "data": "2026-12-15",
+      "titolo": "Avanzamento del programma più comodo",
+      "aggiunte": [
+        { "testo": "Aree del programma a tendina, con barra di copertura e riepilogo della preparazione; aperte o chiuse restano come le hai lasciate, con «Espandi tutto»", "issue": 32 },
+        { "testo": "Filtri rapidi Tutti, Mancanti, Da ripassare e Non valutati; «Cosa manca» in home apre direttamente i mancanti", "issue": 32 },
+        { "testo": "Preparazione con un vero menu a tendina, usabile anche da tastiera, anche nel riquadro «Da ripassare»", "issue": 32 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.16.0",
+      "data": "2026-12-15",
+      "titolo": "Scadenze dal portale",
+      "aggiunte": [
+        { "testo": "Pulsante + Aggiungi in «Prossime scadenze» e in «Esami e scadenze»: materia, data, scritto/orale/consegna, ora e note; ogni scadenza si elimina dal cestino sulla sua riga", "issue": 31 },
+        { "testo": "La barra di avanzamento delle scadenze si riempie con un'animazione all'apertura della pagina, come gli anelli", "issue": 31 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.15.1",
+      "data": "2026-12-15",
+      "titolo": "Pulsanti in alto a destra",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "Il pulsante del tema e la nuvoletta di Git restano in cima alla pagina e non coprono più il contenuto quando si scorre", "issue": 30 }
+      ]
+    },
+    {
+      "versione": "0.15.0",
+      "data": "2026-12-15",
+      "titolo": "Ripasso con l'AI",
+      "aggiunte": [
+        { "testo": "Pulsante ✨ Ripasso sugli appunti Word e Markdown: domande di verifica con risposta nascosta, riassunto per argomenti e mappa concettuale, generati con Gemini una scheda alla volta", "issue": 26 },
+        { "testo": "Chiave di Gemini salvata solo nel browser (✨ Ripasso con l'AI nella barra laterale); i risultati restano salvati e si rigenerano solo se l'appunto cambia", "issue": 26 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.14.0",
+      "data": "2026-12-15",
+      "titolo": "Repository GitHub nelle materie",
+      "aggiunte": [
+        { "testo": "Repository GitHub agganciati a una materia dal modulo Modifica: descrizione, ultimi commit e file da sfogliare, con codice e Markdown aperti nel visualizzatore in sola lettura", "issue": 25 },
+        { "testo": "Token GitHub facoltativo, salvato solo nel browser, per i repository privati e per avere più richieste; errori chiari se il repository non esiste, il limite è superato o manca la rete", "issue": 25 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.13.0",
+      "data": "2026-12-15",
+      "titolo": "Appunti in Markdown",
+      "aggiunte": [
+        { "testo": "Appunti Markdown scritti nel portale: nuovo, rinomina, elimina; editor con anteprima affiancata e salvataggio automatico, senza sovrascrivere modifiche fatte fuori dal portale", "issue": 24 },
+        { "testo": "Anteprima con titoli, elenchi, caselle spuntabili, tabelle, codice colorato e formule matematiche (KaTeX); immagini incollate con Ctrl+V salvate in immagini/", "issue": 24 },
+        { "testo": "Gli appunti Markdown contano nell'avanzamento e si trovano con la ricerca nel testo; le note rapide usano la stessa anteprima", "issue": 24 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.12.0",
+      "data": "2026-12-15",
+      "titolo": "Importare file",
+      "aggiunte": [
+        { "testo": "Appunti, slide e codice si importano in una materia con il pulsante Importa o trascinandoli sulla pagina, scegliendo la cartella (anche nuova); per i file già presenti chiede se sostituirli o tenerli entrambi", "issue": 23 },
+        { "testo": "I PDF si aprono nel portale, con il visualizzatore del browser", "issue": 23 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.11.0",
+      "data": "2026-12-15",
+      "titolo": "Pulsanti in alto a destra",
+      "aggiunte": [
+        { "testo": "Tema chiaro/scuro con un pulsante sole/luna in alto a destra; le modifiche da salvare su GitHub sono una nuvoletta con il numero, accanto al tema; tolto il pulsante delle scorciatoie dalla barra laterale (resta il tasto ?)", "issue": 29 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.10.0",
+      "data": "2026-12-15",
+      "titolo": "Codice più semplice",
+      "aggiunte": [
+        { "testo": "Codice del portale diviso in file piccoli per argomento e semplificato, con la nuova documentazione ARCHITECTURE.md; caricamento dei dati circa 6 volte più veloce", "issue": 28 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.9.0",
+      "data": "2026-12-15",
+      "titolo": "Gestione delle materie",
+      "aggiunte": [
+        { "testo": "Materie create, modificate ed eliminate dal portale (nome, anno da 1 a 5, semestre, CFU, docente, colore, nascosta) e riordino trascinandole nella barra laterale o con Alt+↑/↓: le cartelle restano dove sono, e si eliminano solo le materie senza file", "issue": 22 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.8.0",
+      "data": "2026-12-13",
+      "titolo": "Strumenti di studio",
+      "aggiunte": [
+        { "testo": "Note rapide per materia (Note.md nella cartella), con anteprima, caselle spuntabili e salvataggio automatico", "issue": 18 },
+        { "testo": "Indicatore \"Da salvare su GitHub\" con l'elenco dei file non ancora nel commit e dei commit da inviare", "issue": 17 },
+        { "testo": "Rimosso il timer di studio (#19): avviarlo ogni volta era scomodo", "issue": 20 }
+      ],
+      "correzioni": [
+        { "testo": "L'indicatore \"Da salvare su GitHub\" non lascia più un riquadro vuoto quando è tutto salvato", "issue": 21 }
+      ]
+    },
+    {
+      "versione": "0.7.0",
+      "data": "2026-12-13",
+      "titolo": "Avanzamento e preparazione",
+      "aggiunte": [
+        { "testo": "Argomenti del programma segnati come fatti o esclusi direttamente dal dettaglio dell'avanzamento", "issue": 15 },
+        { "testo": "Livello di preparazione per argomento (da ripassare / ok / sicuro): anello interno nei cerchi delle materie e riquadro \"Da ripassare\"", "issue": 16 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.6.0",
+      "data": "2026-12-13",
+      "titolo": "Home più compatta",
+      "aggiunte": [
+        { "testo": "\"Le tue materie\": una sola scheda per materia con anello di avanzamento e riepilogo dei file, al posto di Avanzamento e Materie", "issue": 14 },
+        { "testo": "Riquadro \"Riprendi da dove avevi lasciato\" con l'ultimo file aperto", "issue": 14 },
+        { "testo": "Scadenze più pulite: avanzamento come mini-barra e link \"Cosa manca\" sull'esame più vicino", "issue": 14 },
+        { "testo": "Contenuto centrato con larghezza massima sugli schermi larghi", "issue": 14 },
+        { "testo": "Sezioni dei Word a pillola, al massimo 4 più \"+N\" (nella ricerca prima quelle che contengono il termine)", "issue": 14 }
+      ],
+      "correzioni": [
+        { "testo": "Etichetta \"beta\" più discreta e bordi più visibili nel tema scuro", "issue": 14 }
+      ]
+    },
+    {
+      "versione": "0.5.1",
+      "data": "2026-12-13",
+      "titolo": "Cerchi animati all'apertura",
+      "aggiunte": [],
+      "correzioni": [
+        { "testo": "I cerchi si riempiono con l'animazione anche all'apertura della pagina: il portale non ridisegna più la pagina al ritorno del focus se i file non sono cambiati", "issue": 13 }
+      ]
+    },
+    {
+      "versione": "0.5.0",
+      "data": "2026-12-13",
+      "titolo": "Interfaccia più pulita",
+      "aggiunte": [
+        { "testo": "I cerchi di completamento si riempiono con un'animazione quando si apre la home", "issue": 12 },
+        { "testo": "Animazioni leggere al passaggio del mouse su schede, righe e pulsanti, e ingresso morbido delle pagine", "issue": 12 },
+        { "testo": "Layout responsive: nelle finestre strette la barra laterale diventa un menu a scomparsa (☰)", "issue": 12 },
+        { "testo": "Aspetto più pulito: ombre leggere, angoli più morbidi, focus visibile da tastiera", "issue": 12 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.4.0",
+      "data": "2026-12-13",
+      "titolo": "Organizzare lo studio",
+      "aggiunte": [
+        { "testo": "Esami e scadenze in home e nella pagina della materia, con il conto alla rovescia", "issue": 7 },
+        { "testo": "Cerchi di completamento per materia, calcolati dal programma del corso", "issue": 4 },
+        { "testo": "Selettore del tema: Automatico, Chiaro o Scuro", "issue": 9 },
+        { "testo": "Nuove scorciatoie da tastiera e riepilogo con \"?\"", "issue": 10 },
+        { "testo": "Numero di versione e note di aggiornamento (questa finestra)", "issue": 11 }
+      ],
+      "correzioni": [
+        { "testo": "Chiudendo il visualizzatore, il cursore non resta più in un campo nascosto", "issue": 10 }
+      ]
+    },
+    {
+      "versione": "0.3.0",
+      "data": "2026-12-13",
+      "titolo": "Appunti Word",
+      "aggiunte": [
+        { "testo": "Configurazione delle materie con materie.json: nome, colore, ordine, CFU, docente", "issue": 8 },
+        { "testo": "Ricerca nel testo completo degli appunti Word, ignorando maiuscole e accenti", "issue": 5 },
+        { "testo": "Visualizzatore integrato per i Word, con indice delle sezioni e ricerca nel documento", "issue": 6 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.2.0",
+      "data": "2026-12-11",
+      "titolo": "Strumenti per il codice",
+      "aggiunte": [
+        { "testo": "Descrizione automatica dei file .c ricavata dal codice", "issue": 1 },
+        { "testo": "Visualizzatore di codice integrato, con evidenziazione della sintassi", "issue": 2 },
+        { "testo": "Pulsante per compilare ed eseguire i file C con gcc", "issue": 3 }
+      ],
+      "correzioni": []
+    },
+    {
+      "versione": "0.1.1",
+      "data": "2026-12-11",
+      "titolo": "Avvio più affidabile",
+      "aggiunte": [],
+      "correzioni": [
+        "Il portale parte anche se Windows riserva la porta: prova le porte 4765, 3765, 5765, 6765",
+        "Il browser si apre su 127.0.0.1 invece di localhost, così funziona anche senza IPv6",
+        "Avvia Portale.bat trova Python anche con il launcher py e mostra gli errori"
+      ]
+    },
+    {
+      "versione": "0.1.0",
+      "data": "2026-12-10",
+      "titolo": "Prima versione",
+      "aggiunte": [
+        "Portale locale per aprire appunti, slide ed esercizi, organizzati per materia",
+        "Descrizioni dei file (descrizioni.json e commento iniziale dei .c) e sezioni dei Word lette in automatico",
+        "Ricerca per nome, descrizione e sezioni",
+        "Avvio con Avvia Portale.bat; gli eseguibili .exe non vengono mostrati"
+      ],
+      "correzioni": []
+    }
+  ]
+}

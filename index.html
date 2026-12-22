@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syllabird</title>
+<script src="/web/js/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+<link rel="stylesheet" href="/web/katex/katex.min.css">
+<link rel="stylesheet" href="/web/stile.css">
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" aria-label="Apri il menu" title="Menu">☰</button>
+<div class="velo" id="velo"></div>
+<aside>
+  <div class="brand">🐦 Syllabird<small>Appunti, slide e progressi</small></div>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Cerca file o argomenti…" autocomplete="off">
+    <kbd>/</kbd>
+  </div>
+  <nav id="nav"></nav>
+  <button class="ai-btn" id="ai-btn" title="Riassunti, domande e mappe concettuali dagli appunti, con Gemini">✨ Ripasso con l'AI</button>
+  <button class="novita" id="novita-btn" title="Novità e note di aggiornamento" hidden></button>
+</aside>
+<div class="pagina" id="pagina">
+  <div class="angolo">
+    <button class="tondo git" id="git-btn" hidden></button>
+    <button class="tondo" id="tema"></button>
+  </div>
+  <main id="main"></main>
+</div>
+<div class="pannello-note" id="pannello-note" aria-hidden="true" role="dialog" aria-labelledby="pn-titolo">
+  <div class="pn-testa"><h2 id="pn-titolo">📝 Note · <span id="pn-materia"></span></h2><button class="icon-btn" id="pn-chiudi" title="Chiudi (Esc)">✕</button></div>
+  <div class="note" id="note" data-materia=""></div>
+</div>
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="v-nome">
+    <div class="vhead">
+      <div class="ic" id="v-ic"></div>
+      <div class="vtitle"><div class="crumb" id="v-crumb"></div><h2 id="v-nome"></h2><div class="desc" id="v-desc"></div><div class="meta" id="v-meta"></div></div>
+      <div class="vactions">
+        <button class="btn run" data-v="esegui" hidden title="Compila con gcc ed esegui in una nuova finestra del terminale (Ctrl+Invio)">▶ Compila ed esegui</button>
+        <button class="btn con-pallino" data-v="note" hidden title="Note della materia">📝 Note</button>
+        <button class="btn" data-v="ripasso" hidden title="Riassunto, domande e mappa concettuale generati con Gemini">✨ Ripasso</button>
+        <button class="btn" data-v="stampa" hidden title="Stampa l'appunto o salvalo in PDF (Ctrl+P)">🖨 Stampa</button>
+        <button class="btn" data-v="md-modo" hidden title="Scrivere oppure leggere solo l'anteprima"></button>
+        <button class="btn" data-v="copia" title="Copia tutto il codice negli appunti">📋 Copia</button>
+        <button class="btn" data-v="editor" title="Apri con il programma predefinito"></button>
+        <button class="btn" data-v="converti" hidden title="Crea un appunto Markdown con lo stesso contenuto, modificabile nel portale (il Word resta com'è)">⇄ Converti in Markdown</button>
+        <button class="btn" data-v="rinomina" hidden>Rinomina</button>
+        <button class="btn" data-v="elimina" hidden title="Elimina l'appunto" aria-label="Elimina l'appunto"></button>
+        <button class="btn" data-v="mostra" title="Mostra in Esplora file">📁</button>
+        <button class="btn" data-v="chiudi" title="Chiudi (Esc)">✕</button>
+      </div>
+    </div>
+    <div class="warn" id="v-warn" hidden></div>
+    <div class="vout" id="v-out" hidden></div>
+    <div class="vcerca" id="v-cerca" hidden>
+      <input id="v-q" type="search" placeholder="Cerca nel file… (Ctrl+F)" autocomplete="off">
+      <span class="n" id="v-qn"></span>
+      <button class="btn" data-v="prec" title="Precedente (Maiusc+Invio)">↑</button>
+      <button class="btn" data-v="succ" title="Successivo (Invio)">↓</button>
+    </div>
+    <div class="vcerca" id="v-riga" hidden>
+      <input id="v-rn" class="riga" type="number" min="1" placeholder="Vai alla riga… (Ctrl+G)" autocomplete="off">
+      <span class="n" id="v-rmax"></span>
+    </div>
+    <div class="v-stampa" id="v-stampa"><h1></h1><p></p></div>
+    <div class="code" id="v-code" tabindex="-1"></div>
+    <div class="doc" id="v-doc" hidden><nav class="indice" id="v-indice"></nav><article class="docbody" id="v-docbody"></article></div>
+    <iframe class="pdf" id="v-pdf" title="PDF" hidden></iframe>
+    <div class="md-editor" id="v-md" hidden>
+      <textarea id="v-md-testo" spellcheck="true" aria-label="Testo dell'appunto in Markdown"></textarea>
+      <article class="docbody md" id="v-md-anteprima"></article>
+    </div>
+  </div>
+</div>
+<div class="aiuto-sc" id="aiuto-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="aiuto-titolo">
+    <h2 id="aiuto-titolo">⌨️ Scorciatoie da tastiera<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <div id="aiuto-corpo"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="novita-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="novita-titolo">
+    <h2 id="novita-titolo">🆕 Novità del portale<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <div id="novita-corpo"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="git-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="git-titolo">
+    <h2 id="git-titolo">☁️ Da salvare su GitHub<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <div id="git-corpo"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="materia-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="materia-titolo">
+    <h2 id="materia-titolo"><span id="materia-titolo-t">Nuova materia</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="materia-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo">Nome<input name="nome" maxlength="80" required placeholder="es. Fisica I"></label>
+      <label>Anno<select name="anno"></select></label>
+      <label>Semestre<select name="semestre"></select></label>
+      <label>CFU<input name="cfu" type="number" min="1" max="60" step="1" placeholder="facoltativo"></label>
+      <label>Docente<input name="docente" maxlength="80" placeholder="facoltativo"></label>
+      <label class="largo">Repository GitHub<input name="repo" maxlength="1000" placeholder="facoltativo: owner/nome, anche più di uno separati da virgole"></label>
+      <fieldset class="largo"><legend>Colore</legend><div class="colori" id="materia-colori"></div></fieldset>
+      <label class="largo spunta" id="materia-nascosta"><input type="checkbox" name="nascosta"> Nascondi la materia (resta in fondo alla barra laterale, tra le nascoste)</label>
+      <p class="largo nota-modulo" id="materia-nota"></p>
+      <p class="largo errore" id="materia-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="materia-invia">Crea materia</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="elimina-sc" aria-hidden="true">
+  <div class="box conferma" role="alertdialog" aria-modal="true" aria-labelledby="elimina-titolo" aria-describedby="elimina-testo">
+    <h2 id="elimina-titolo"></h2>
+    <p id="elimina-testo"></p>
+    <div class="pulsanti"><button class="btn" data-chiudi-aiuto>Annulla</button><button class="btn" id="elimina-ok"></button></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="importa-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="importa-titolo">
+    <h2 id="importa-titolo"><span id="importa-titolo-t">Importa file</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <ul class="importa-file" id="importa-file"></ul>
+    <form id="importa-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo">Cartella<select name="cartella"></select></label>
+      <label class="largo nuova-cartella" hidden>Nuova cartella, dentro la materia<input name="nuova" maxlength="300" placeholder="es. Slides oppure Esercizi/Liste"></label>
+      <p class="largo errore" id="importa-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="importa-invia">Importa</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="scelta-sc" aria-hidden="true">
+  <div class="box conferma" role="alertdialog" aria-modal="true" aria-labelledby="scelta-titolo" aria-describedby="scelta-testo">
+    <h2 id="scelta-titolo"></h2>
+    <p id="scelta-testo"></p>
+    <div class="pulsanti" id="scelta-pulsanti"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="appunto-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="appunto-titolo">
+    <h2 id="appunto-titolo"><span id="appunto-titolo-t">Nuovo appunto</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="appunto-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo">Nome<input name="nome" maxlength="140" required placeholder="es. Limiti notevoli"></label>
+      <label class="largo" id="appunto-cartella">Cartella<select name="cartella"></select></label>
+      <label class="largo nuova-cartella" hidden>Nuova cartella, dentro la materia<input name="nuova" maxlength="300" placeholder="es. Appunti"></label>
+      <p class="largo errore" id="appunto-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="appunto-invia">Crea</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="token-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="token-titolo">
+    <h2 id="token-titolo">🔑 Token GitHub<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="token-form" class="modulo" novalidate autocomplete="off">
+      <p class="largo nota-modulo">Serve per i repository privati e per avere più richieste (5000 all'ora invece di 60). Crealo su GitHub in Settings › Developer settings › Fine-grained tokens, con accesso in sola lettura a Contents e Metadata. Resta salvato solo in questo browser e viene inviato solo a GitHub.</p>
+      <label class="largo">Token<input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label>
+      <div class="largo pulsanti"><button type="button" class="btn" id="token-rimuovi">Rimuovi</button><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario">Salva</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="ai-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="ai-titolo">
+    <h2 id="ai-titolo">✨ Ripasso con l'AI<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="ai-form" class="modulo" novalidate autocomplete="off">
+      <p class="largo nota-modulo">Con una chiave di Gemini, negli appunti Word e Markdown compare il pulsante ✨ Ripasso: riassunto, domande di verifica e mappa concettuale. La chiave si crea gratis su <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, resta salvata solo in questo browser e viene inviata solo a Google. Il testo degli appunti viene inviato a Google: con il piano gratuito può usarlo per migliorare i suoi prodotti.</p>
+      <label class="largo">Chiave di Gemini<input name="chiave" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…"></label>
+      <label class="largo">Modello<select name="modello"></select></label>
+      <p class="largo errore" id="ai-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" id="ai-rimuovi">Rimuovi</button><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="ai-salva">Salva</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="scadenza-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="scadenza-titolo">
+    <h2 id="scadenza-titolo">Nuova scadenza<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="scadenza-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo">Materia<select name="materia"></select></label>
+      <label>Data<input name="data" type="date" required></label>
+      <label>Tipo<select name="tipo"><option value="scritto">✍️ Scritto</option><option value="orale">🗣️ Orale</option><option value="consegna">📦 Consegna</option><option value="altro">📌 Altro</option></select></label>
+      <label>Ora<input name="ora" type="time" placeholder="facoltativa"></label>
+      <label>Note<input name="note" maxlength="200" placeholder="facoltative, es. aula B2"></label>
+      <p class="largo errore" id="scadenza-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="scadenza-invia">Aggiungi</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="esame-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="esame-titolo">
+    <h2 id="esame-titolo"><span id="esame-titolo-t">Esame</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="esame-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo" id="esame-nome">Nome dell'esame<input name="nome" maxlength="80" placeholder="es. Inglese B1, Tirocinio"></label>
+      <label>Voto<select name="voto"><option value="">Scegli…</option>
+        <option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option>
+        <option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option>
+        <option value="30L">30 e lode</option><option value="idoneo">Idoneità (senza voto)</option></select></label>
+      <label>Data<input name="data" type="date"></label>
+      <label>CFU<input name="cfu" type="number" min="1" max="60" step="0.5" placeholder="quelli della materia"></label>
+      <p class="largo errore" id="esame-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="esame-invia">Salva</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="libretto-imp-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="libretto-imp-titolo">
+    <h2 id="libretto-imp-titolo">Impostazioni del libretto<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="libretto-imp-form" class="modulo" novalidate autocomplete="off">
+      <label>Valore della lode<select name="lode"><option>30</option><option>31</option><option>32</option><option>33</option></select></label>
+      <label>Base di laurea su<input name="base" type="number" min="1" max="1000" step="1"></label>
+      <label class="largo">CFU per la laurea<input name="cfu_laurea" type="number" min="1" max="500" step="1" placeholder="es. 180 per una triennale"></label>
+      <p class="largo nota-modulo">Base di laurea = media ponderata × base / 30. La lode vale nella media quanto il valore scelto qui (molti atenei: 30, altri 31-33).</p>
+      <p class="largo errore" id="libretto-imp-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario">Salva</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="ripasso-sc" aria-hidden="true">
+  <div class="box ripasso" role="dialog" aria-modal="true" aria-labelledby="ripasso-titolo">
+    <h2 id="ripasso-titolo"><span id="ripasso-titolo-t">✨ Ripasso</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <div class="schede" id="ripasso-schede"><button data-scheda="domande">Domande</button><button data-scheda="riassunto">Riassunto</button><button data-scheda="mappa">Mappa concettuale</button></div>
+    <div id="ripasso-corpo"></div>
+    <div class="meta" id="ripasso-meta"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="cestino-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="cestino-titolo">
+    <h2 id="cestino-titolo">Cestino<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <p class="nota-modulo">Gli appunti eliminati restano qui finché non li cancelli tu.</p>
+    <div id="cestino-corpo"></div>
+  </div>
+</div>
+<div class="aiuto-sc" id="programma-sc" aria-hidden="true">
+  <div class="box programma" role="dialog" aria-modal="true" aria-labelledby="programma-titolo">
+    <h2 id="programma-titolo"><span id="programma-titolo-t">Programma</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <p class="nota-modulo">Un argomento conta come studiato quando le sue parole compaiono almeno <span id="programma-soglia"></span> negli appunti; nel titolo di una sezione valgono doppio. Separa le parole con una virgola; <b>vettor*</b> trova anche vettore e vettoriale.</p>
+    <div id="programma-corpo"></div>
+    <button type="button" class="btn" id="programma-area">＋ Area</button>
+    <div class="modulo pr-fondo">
+      <p class="largo errore" id="programma-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn pericolo" id="programma-scarta" hidden>Chiudi senza salvare</button><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="button" class="btn primario" id="programma-salva">Salva</button></div>
+    </div>
+  </div>
+</div>
+<input type="file" id="importa-input" multiple hidden>
+<div class="toast" id="toast"></div>
+
+<script src="/web/katex/katex.min.js"></script>
+<script src="/web/js/base.js"></script>
+<script src="/web/js/markdown.js"></script>
+<script src="/web/js/dati.js"></script>
+<script src="/web/js/pagine.js"></script>
+<script src="/web/js/home.js"></script>
+<script src="/web/js/materia.js"></script>
+<script src="/web/js/programma.js"></script>
+<script src="/web/js/modulo-programma.js"></script>
+<script src="/web/js/sezioni.js"></script>
+<script src="/web/js/note.js"></script>
+<script src="/web/js/nav.js"></script>
+<script src="/web/js/visualizzatore.js"></script>
+<script src="/web/js/visualizzatore-word.js"></script>
+<script src="/web/js/finestre.js"></script>
+<script src="/web/js/importa.js"></script>
+<script src="/web/js/appunti.js"></script>
+<script src="/web/js/cestino.js"></script>
+<script src="/web/js/esempio.js"></script>
+<script src="/web/js/backup.js"></script>
+<script src="/web/js/github.js"></script>
+<script src="/web/js/ai.js"></script>
+<script src="/web/js/ripasso.js"></script>
+<script src="/web/js/scadenze.js"></script>
+<script src="/web/js/calendario.js"></script>
+<script src="/web/js/libretto.js"></script>
+<script src="/web/js/novita.js"></script>
+<script src="/web/js/tastiera.js"></script>
+<script src="/web/js/avvio.js"></script>
+</body>
+</html>

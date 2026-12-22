@@ -1,0 +1,8 @@
+# Impostazioni di questo PC
+cartella-dati.txt
+.porta
+
+# File temporanei
+__pycache__/
+*.tmp
+.cache-pdf.json*

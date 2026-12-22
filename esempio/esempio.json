@@ -1,0 +1,16 @@
+{
+  "materia": { "nome": "Algoritmi (esempio)", "anno": "Primo Anno", "semestre": "Primo Semestre", "cfu": 6, "colore": "#2e7d4f" },
+  "scadenze": [
+    { "tra_giorni": 9, "tipo": "consegna", "note": "Esercizi sulla ricerca" },
+    { "tra_giorni": 30, "tipo": "scritto", "ora": "09:30" }
+  ],
+  "argomenti": [
+    { "area": "Ricerca", "nome": "Ricerca lineare", "livello": "sicuro" },
+    { "area": "Ricerca", "nome": "Ricerca binaria", "livello": "ok" },
+    { "area": "Ordinamento", "nome": "Selection sort", "livello": "ripassare" },
+    { "area": "Ordinamento", "nome": "Insertion sort" },
+    { "area": "Ordinamento", "nome": "Merge sort" },
+    { "area": "Complessità", "nome": "Notazione O grande", "chiavi": ["o grande"], "livello": "ok" },
+    { "area": "Complessità", "nome": "Equazioni di ricorrenza", "chiavi": ["ricorrenza", "ricorrenze"] }
+  ]
+}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benvenuto in Syllabird</title>
+<script src="/web/js/tema.js"></script>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>">
+<link rel="stylesheet" href="/web/stile.css">
+</head>
+<body class="benvenuto">
+<main>
+  <h1>🐦 <span id="titolo">Benvenuto in Syllabird</span></h1>
+  <p id="spiega">Scegli dove tenere materie, appunti e progressi. È una cartella normale del tuo PC, separata dall'app: se non esiste viene creata.</p>
+  <form id="scegli" class="modulo">
+    <label class="largo">Cartella dei dati
+      <input id="cartella" autocomplete="off" spellcheck="false" required></label>
+    <p class="nota-modulo largo">Hai già una cartella organizzata in Anno/Semestre/Materia, o un backup estratto? Scrivi il suo percorso.</p>
+    <p class="errore largo" id="errore" role="alert" hidden></p>
+    <div class="pulsanti largo"><button type="button" class="btn" id="riprova" hidden>Riprova</button><button class="btn primario" id="usa">Inizia</button></div>
+  </form>
+</main>
+<script src="/web/js/benvenuto.js"></script>
+</body>
+</html>
