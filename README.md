@@ -4,6 +4,16 @@ Una pagina web locale per consultare e studiare gli appunti dell'università: Wo
 
 Gira tutto sul tuo PC: niente account, niente cloud, niente da installare oltre a Python.
 
+![Home: materie con avanzamento del programma, preparazione e prossime scadenze](screenshot/home.png)
+
+| Materia e programma | Appunto Markdown con formule |
+|---|---|
+| ![Pagina di una materia con scadenze e avanzamento del programma per aree](screenshot/materia.png) | ![Visualizzatore di un appunto Markdown con formule e tabella](screenshot/appunto.png) |
+
+![Libretto con medie, base di laurea ed esami da sostenere](screenshot/libretto.png)
+
+<sub>Materie, docenti e voti degli screenshot sono inventati.</sub>
+
 ## Requisiti
 
 - Python 3.7 o più recente, senza librerie aggiuntive
