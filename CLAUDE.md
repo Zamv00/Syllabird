@@ -66,7 +66,7 @@ Portale locale per consultare e studiare appunti universitari: server Python e p
 ## GitHub e versioni
 
 - Si lavora su `main`, remote `github.com/Zamv00/Syllabird`; commit in italiano, con l'email noreply di GitHub. Gli eseguibili compilati non vanno in git.
-- Project **Portale** (`gh project` 2, owner `Zamv00`): Backlog → Ready → In progress → Done. Label: `Feature`, `Bug`.
+- Project **Syllabird** (`gh project` 2, owner `Zamv00`, pubblico): Backlog → Ready → In progress → Done. Label: `Feature`, `Bug`.
 - Il portale è in beta (0.x): la 1.0 la decide l'utente.
 - Ogni issue chiusa va in `versioni.json` nello stesso commit: `Feature` in `aggiunte`, `Bug` in `correzioni`, con `issue`.
 - Versione nuova alla prima issue di un gruppo diverso: minore (0.5.0) per funzionalità, patch (0.4.1) per sole correzioni. Nel dubbio chiedere.
