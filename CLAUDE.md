@@ -34,6 +34,7 @@ Portale locale per consultare e studiare appunti universitari: server Python e p
   - l'HTML dei Word è generato solo da `backend/docx_html.py`, con tutto il testo escapato.
 - La cartella di una materia non si sposta mai: il percorso è la chiave in tutti i JSON. Anno e semestre si cambiano con i campi di `materie.json`.
 - Il portale non cancella mai appunti Word, slide o codice (unica eccezione: i file della materia di esempio, se nessuno li ha modificati): si eliminano solo materie senza file e appunti Markdown, sempre dopo conferma. Gli appunti Markdown vanno nel cestino (`.dati/cestino/`, `backend/cestino.py`), che non si svuota mai da solo e resta fuori da git. Un file importato con lo stesso nome di uno esistente lo sostituisce solo dopo conferma.
+- Rinomina dei file (`backend/rinomina.py`, `web/js/rinomina.js`): l'estensione non cambia e non si sovrascrive mai. Un dato nuovo salvato con il percorso di un file va spostato anche lì.
 - Nella pagina i file importati passano solo da `salvaFile()` (`web/js/importa.js`).
 - `normalizza()` (`backend/word.py`) e `norm()` (`web/js/base.js`) devono restare equivalenti e non cambiare la lunghezza del testo.
 - Appunti Markdown: un solo renderer, `markdown()` in `web/js/markdown.js`, anche per le note; contano nell'avanzamento e nella ricerca come i Word. `Note.md` resta escluso da entrambi. Le cose da fare delle note (`- [ ]`) si contano con la stessa regola in `backend/note.py` e `web/js/note.js`.

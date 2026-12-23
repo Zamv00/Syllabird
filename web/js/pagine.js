@@ -27,6 +27,7 @@ function fileRow(f, { q = "", showMateria = false, frammenti = [] } = {}) {
       ${f.tipo === "immagine" ? `<a class="icon-btn" href="/file?p=${encodeURIComponent(f.path)}" target="_blank" title="Vedi nel browser" data-stop>${ICON_EYE}</a>` : ""}
       ${f.ext === "c" ? `<button class="icon-btn" data-esegui="${esc(f.path)}" title="Compila ed esegui">${ICON_PLAY}</button>` : ""}
       ${leggibile ? `<button class="icon-btn" data-editor="${esc(f.path)}" title="${editor}">${ICON_EDIT}</button>` : ""}
+      <button class="icon-btn" data-rinomina="${esc(f.path)}" title="Rinomina" aria-label="Rinomina">${ICON_RINOMINA}</button>
       <button class="icon-btn" data-mostra="${esc(f.path)}" title="Mostra in Esplora file">${ICON_FOLDER}</button>
     </div>
   </div>`;

@@ -28,6 +28,7 @@ from .programma import api_programma, leggi_programma
 from .studio import api_livello
 from .versioni import carica_versioni
 from .ricerca import cerca_nel_testo
+from .rinomina import api_rinomina
 from .word import APPUNTI, righe_appunto
 
 TIPI_FILE = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
@@ -43,6 +44,7 @@ ENDPOINT_SCRITTURA = {
     "/api/libretto": api_libretto,
     "/api/converti": api_converti,
     "/api/appunti": api_appunti,
+    "/api/rinomina": api_rinomina,
     "/api/cestino": api_cestino,
     "/api/backup": prepara_backup,
     "/api/esempio": api_esempio,

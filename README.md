@@ -58,6 +58,7 @@ I file nuovi compaiono da soli. Le materie si creano anche dal portale.
 - **Materie** raggruppate per anno e semestre, con colore, CFU, docente e scadenze (esportabili in Google Calendar o in un file `.ics`)
 - **Visualizzatore** per Word, Markdown, PDF, slide `.pptx`, codice e immagini, con indice e ricerca nel documento
 - **Appunti Markdown** scritti nel portale, con formule (KaTeX), tabelle, immagini incollate e salvataggio automatico; un Word si può convertire in Markdown
+- **Rinomina** di qualsiasi file della materia, senza perdere descrizione e ripassi
 - **Programma** di ogni materia: si scrive o si incolla l'elenco degli argomenti, e Syllabird mostra quali sono già negli appunti
 - **Preparazione** per argomento e lista di cosa ripassare
 - **Ricerca** in nomi, appunti, PDF e slide (tasto `/`)

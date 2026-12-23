@@ -140,13 +140,24 @@
 </div>
 <div class="aiuto-sc" id="appunto-sc" aria-hidden="true">
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="appunto-titolo">
-    <h2 id="appunto-titolo"><span id="appunto-titolo-t">Nuovo appunto</span><button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <h2 id="appunto-titolo">Nuovo appunto<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
     <form id="appunto-form" class="modulo" novalidate autocomplete="off">
       <label class="largo">Nome<input name="nome" maxlength="140" required placeholder="es. Limiti notevoli"></label>
-      <label class="largo" id="appunto-cartella">Cartella<select name="cartella"></select></label>
+      <label class="largo">Cartella<select name="cartella"></select></label>
       <label class="largo nuova-cartella" hidden>Nuova cartella, dentro la materia<input name="nuova" maxlength="300" placeholder="es. Appunti"></label>
       <p class="largo errore" id="appunto-errore" role="alert" hidden></p>
       <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="appunto-invia">Crea</button></div>
+    </form>
+  </div>
+</div>
+<div class="aiuto-sc" id="rinomina-sc" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="rinomina-titolo">
+    <h2 id="rinomina-titolo">Rinomina file<button class="icon-btn" data-chiudi-aiuto title="Chiudi (Esc)">✕</button></h2>
+    <form id="rinomina-form" class="modulo" novalidate autocomplete="off">
+      <label class="largo">Nome<input name="nome" maxlength="150" required></label>
+      <p class="largo nota-modulo" id="rinomina-nota"></p>
+      <p class="largo errore" id="rinomina-errore" role="alert" hidden></p>
+      <div class="largo pulsanti"><button type="button" class="btn" data-chiudi-aiuto>Annulla</button><button type="submit" class="btn primario" id="rinomina-invia">Rinomina</button></div>
     </form>
   </div>
 </div>
@@ -262,6 +273,7 @@
 <script src="/web/js/finestre.js"></script>
 <script src="/web/js/importa.js"></script>
 <script src="/web/js/appunti.js"></script>
+<script src="/web/js/rinomina.js"></script>
 <script src="/web/js/cestino.js"></script>
 <script src="/web/js/esempio.js"></script>
 <script src="/web/js/backup.js"></script>

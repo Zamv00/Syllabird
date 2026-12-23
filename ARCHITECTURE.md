@@ -49,7 +49,8 @@ Un errore in un file JSON non blocca il portale: diventa un avviso in cima alla 
 | `backend/studio.py` | livelli di preparazione |
 | `backend/libretto.py` | libretto: validazione e salvataggio degli esiti |
 | `backend/note.py` | note rapide |
-| `backend/appunti.py` | appunti Markdown: crea, salva, rinomina, elimina |
+| `backend/appunti.py` | appunti Markdown: crea, salva, elimina |
+| `backend/rinomina.py` | rinomina un file con i dati legati al suo percorso (descrizione, `escludi`) |
 | `backend/importa.py` | file importati in una materia |
 | `backend/word.py` | testo e sezioni degli appunti (Word e Markdown), normalizzazione |
 | `backend/ricerca.py` | ricerca nel testo di appunti, PDF e slide `.pptx`, con le pagine dei PDF e il numero delle slide |
@@ -82,7 +83,8 @@ I calcoli pesanti (testo dei Word, avanzamento, descrizioni) sono in cache e si 
 | GET | `/file?p=` | il file così com'è, ad esempio un PDF per il visualizzatore |
 | GET, POST | `/api/note` | note rapide di una materia |
 | POST | `/api/materie` | azioni `crea`, `modifica`, `organizza`, `elimina` |
-| POST | `/api/appunti` | azioni `crea`, `salva` (con controllo di `mtime`), `rinomina`, `elimina` (nel cestino) |
+| POST | `/api/appunti` | azioni `crea`, `salva` (con controllo di `mtime`), `elimina` (nel cestino) |
+| POST | `/api/rinomina` | nome nuovo di un file; senza `forza` si ferma se un appunto Markdown ha un link al file |
 | GET, POST | `/api/cestino` | appunti eliminati; azioni `ripristina`, `elimina`, `svuota` |
 | POST | `/api/esempio` | azioni `aggiungi`, `togli` |
 | GET, POST | `/api/cartella` | solo al primo avvio: propone e imposta la cartella dei dati |
@@ -126,6 +128,7 @@ I calcoli pesanti (testo dei Word, avanzamento, descrizioni) sono in cache e si 
 | `finestre.js` | finestre: scorciatoie, modulo della materia, conferme, `chiedi()` |
 | `importa.js` | import con il pulsante o trascinando i file; `salvaFile()` è l'unico punto che invia i file |
 | `appunti.js` | editor degli appunti Markdown nel visualizzatore, con anteprima e salvataggio automatico |
+| `rinomina.js` | finestra per rinominare un file; sposta anche recenti e ripassi AI |
 | `github.js` | repository GitHub delle materie: informazioni, commit e file, letti dall'API di GitHub |
 | `libretto.js` | pagina del libretto: medie, base di laurea, simulazione, modulo degli esiti |
 | `scadenze.js` | modulo per aggiungere una scadenza ed eliminazione dalla sua riga |

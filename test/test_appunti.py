@@ -35,11 +35,10 @@ class Appunti(Prova):
         self.assertEqual(codice, 400)
         self.assertIn("troppo grande", r["errore"])
 
-    def test_crea_e_rinomina_non_sovrascrivono(self):
+    def test_crea_non_sovrascrive(self):
         dati = {"azione": "crea", "materia": MATERIA, "cartella": "", "nome": "Forze"}
         self.assertEqual(self.post("/api/appunti", dati)[0], 400)
         self.assertTrue(self.post("/api/appunti", dict(dati, nome="Energia"))[1]["ok"])
-        self.assertEqual(self.post("/api/appunti", {"azione": "rinomina", "path": MATERIA + "/Energia.md", "nome": "Forze"})[0], 400)
         self.assertEqual(self.leggi(), "# Forze\n\nTesto\n")
 
     def test_solo_markdown_dentro_una_materia(self):

@@ -1,4 +1,4 @@
-"""Appunti Markdown scritti nel portale: crea, salva, rinomina, elimina (POST /api/appunti)."""
+"""Appunti Markdown scritti nel portale: crea, salva, elimina (POST /api/appunti)."""
 
 from __future__ import annotations
 
@@ -69,18 +69,6 @@ def _salva(data) -> dict:
         return {"ok": True, "mtime": p.stat().st_mtime}
 
 
-def _rinomina(data) -> dict:
-    p = _appunto(data.get("path"))
-    nuovo = p.with_name(_nome(data) + ".md")
-    with LOCK_SCRITTURA:
-        if not p.is_file():
-            raise FileNotFoundError("L'appunto non esiste più")
-        if nuovo.exists() and nuovo.name.lower() != p.name.lower():  # solo maiuscole diverse: stesso file su Windows
-            raise ValueError("Esiste già un file \"%s\"" % nuovo.name)
-        p.rename(nuovo)
-        return {"ok": True, "path": _rel(nuovo)}
-
-
 def _elimina(data) -> dict:
     """Nel cestino va solo il file .md: le immagini incollate restano nella loro cartella."""
     p = _appunto(data.get("path"))
@@ -88,7 +76,7 @@ def _elimina(data) -> dict:
         return {"ok": True, "cestino": metti_nel_cestino(p) if p.is_file() else None}
 
 
-AZIONI = {"crea": _crea, "salva": _salva, "rinomina": _rinomina, "elimina": _elimina}
+AZIONI = {"crea": _crea, "salva": _salva, "elimina": _elimina}
 
 
 def api_appunti(data: dict) -> dict:

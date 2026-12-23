@@ -23,12 +23,13 @@ document.addEventListener("click", e => {
     if (b) { b.classList.remove("closed"); b.scrollIntoView({ block: "start" }); }
     return;
   }
-  const el = e.target.closest("[data-go],[data-apri-dir],[data-mostra],[data-editor],[data-esegui],[data-stop],.row,.block > header");
+  const el = e.target.closest("[data-go],[data-apri-dir],[data-mostra],[data-rinomina],[data-editor],[data-esegui],[data-stop],.row,.block > header");
   if (!el) return;
   if (el.hasAttribute("data-stop")) return;
   if (el.dataset.go !== undefined) return go(el.dataset.go);
   if (el.dataset.apriDir !== undefined) { e.stopPropagation(); return apri(el.dataset.apriDir); }
   if (el.dataset.mostra !== undefined) { e.stopPropagation(); return mostra(el.dataset.mostra); }
+  if (el.dataset.rinomina !== undefined) return apriRinomina(el.dataset.rinomina);
   if (el.dataset.esegui !== undefined) return apriViewer(el.dataset.esegui).then(esegui);
   if (el.dataset.editor !== undefined) { const r = el.closest(".row"); return apri(el.dataset.editor, r && r.dataset.nome); }
   if (el.classList.contains("row")) {

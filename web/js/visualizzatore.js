@@ -38,7 +38,7 @@ let vFile = null, vTesto = "", vRighe = 0, vPrimaFocus = null;
 function modoViewer(modo) {  // "codice", "word", "slide", "pdf" o "md"
   const word = modo === "word" || modo === "slide", pdf = modo === "pdf", md = modo === "md";
   $("#v-md").hidden = !md;
-  ["md-modo", "rinomina", "elimina"].forEach(v => $(`#viewer [data-v=${v}]`).hidden = !md);
+  ["md-modo", "elimina"].forEach(v => $(`#viewer [data-v=${v}]`).hidden = !md);
   // con un appunto aperto anche Ctrl+P del browser stampa solo l'appunto (vedi @media print)
   $("#viewer [data-v=stampa]").hidden = !(modo === "word" || md);
   document.documentElement.classList.toggle("stampa-appunto", modo === "word" || md);
@@ -46,7 +46,7 @@ function modoViewer(modo) {  // "codice", "word", "slide", "pdf" o "md"
   $("#v-pdf").hidden = !pdf; if (!pdf) $("#v-pdf").src = "about:blank";
   $("#v-q").value = ""; $("#v-qn").textContent = ""; dqMarks = []; dqCur = -1;
   $("#viewer [data-v=copia]").hidden = modo !== "codice";
-  $("#viewer [data-v=mostra]").hidden = false;
+  ["mostra", "rinomina"].forEach(v => $(`#viewer [data-v=${v}]`).hidden = false);
   $("#viewer [data-v=editor]").textContent = modo === "word" ? "📝 Apri in Word" : pdf || modo === "slide" ? "📄 Apri con l'app" : "✏️ Apri nell'editor";
 }
 // file: un file che non è nella repo, con remoto = { repo, percorso, url } (vedi github.js)
@@ -227,7 +227,7 @@ $("#viewer").addEventListener("click", e => {
   if (b.dataset.v === "md-modo") scriviAppunto($("#v-md").classList.contains("lettura"));
   if (b.dataset.v === "md-ricarica") apriAppunto(vFile);
   if (b.dataset.v === "md-sovrascrivi") salvaAppunto(true);
-  if (b.dataset.v === "rinomina") apriModuloAppunto({ rinomina: vFile.path });
+  if (b.dataset.v === "rinomina") apriRinomina(vFile.path);
   if (b.dataset.v === "converti") convertiInMarkdown(vFile);
   if (b.dataset.v === "elimina") eliminaAppunto();
   if (b.dataset.v === "ripasso") apriRipasso(vFile);

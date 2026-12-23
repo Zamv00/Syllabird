@@ -1,4 +1,4 @@
-// Appunti Markdown: editor con anteprima nel visualizzatore, salvataggio automatico, nuovo, rinomina, elimina.
+// Appunti Markdown: editor con anteprima nel visualizzatore, salvataggio automatico, nuovo, elimina.
 let appunto = null;  // appunto aperto: { path, testo, salvato (testo su disco), mtime, stato, timer, inVolo, coda, conflitto }
 let anteprimaInAttesa = false;
 
@@ -130,41 +130,28 @@ $("#v-md-testo").addEventListener("paste", async e => {
   t.dispatchEvent(new Event("input"));
 });
 
-// Nuovo appunto e rinomina: stessa finestra, la cartella si sceglie solo per un appunto nuovo
-let moduloAppunto = null;  // { materia } oppure { rinomina: percorso }
-function apriModuloAppunto(dati) {
-  const f = $("#appunto-form"), nuovo = !dati.rinomina;
-  moduloAppunto = dati; f.reset();
-  $("#appunto-titolo-t").textContent = nuovo ? "Nuovo appunto" : "Rinomina appunto";
-  $("#appunto-invia").textContent = nuovo ? "Crea" : "Rinomina";
-  $("#appunto-cartella").hidden = !nuovo;
-  if (nuovo) riempiCartelle(f, tutteMaterie.find(m => m.path === dati.materia), "");
-  else { f.cartella.innerHTML = ""; f.nome.value = dati.rinomina.split("/").pop().replace(/\.md$/i, ""); }
+// Nuovo appunto: nome e cartella
+let moduloAppunto = null;  // percorso della materia
+function apriModuloAppunto(materia) {
+  const f = $("#appunto-form");
+  moduloAppunto = materia; f.reset();
+  riempiCartelle(f, trovaMateria(materia), "");
   erroreAppunto("");
   chiudiMenu(); apriAiuto("appunto-sc");
-  f.nome.focus(); f.nome.select();
+  f.nome.focus();
 }
 function erroreAppunto(msg) { $("#appunto-errore").textContent = msg; $("#appunto-errore").hidden = !msg; }
 
 $("#appunto-form").addEventListener("submit", async e => {
   e.preventDefault();
-  const f = e.target, nome = f.nome.value.trim();
+  const f = e.target, nome = f.nome.value.trim(), cartella = cartellaScelta(f);
   if (!nome) return erroreAppunto("Scrivi il nome dell'appunto");
-  let richiesta;
-  if (moduloAppunto.rinomina) {
-    if (appunto && appunto.path === moduloAppunto.rinomina && !await salvaAppunto()) return erroreAppunto("Le ultime modifiche non sono salvate: salvale prima di rinominare");
-    richiesta = { azione: "rinomina", path: moduloAppunto.rinomina, nome };
-  } else {
-    const cartella = cartellaScelta(f);
-    if (cartella === null) return erroreAppunto("Scrivi il nome della nuova cartella");
-    richiesta = { azione: "crea", materia: moduloAppunto.materia, cartella, nome };
-  }
+  if (cartella === null) return erroreAppunto("Scrivi il nome della nuova cartella");
   $("#appunto-invia").disabled = true;
-  const d = await postJSON("/api/appunti", richiesta);
+  const d = await postJSON("/api/appunti", { azione: "crea", materia: moduloAppunto, cartella, nome });
   $("#appunto-invia").disabled = false;
   if (!d.ok) return erroreAppunto(d.errore);
   chiudiAiuto(false);
-  if (moduloAppunto.rinomina) appunto = null;  // già salvato: si riapre con il nome nuovo
   await ricarica();
   apriViewer(d.path);
 });
@@ -189,7 +176,7 @@ async function eliminaAppunto() {
 
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-nuovo-appunto]");
-  if (b) apriModuloAppunto({ materia: b.dataset.nuovoAppunto });
+  if (b) apriModuloAppunto(b.dataset.nuovoAppunto);
 });
 // Come per le note: vedi chiusuraSicura() in note.js
 window.addEventListener("beforeunload", e => { if (appuntoDaSalvare(appunto) && !chiusuraSicura(appunto)) e.preventDefault(); });

@@ -8,6 +8,7 @@ import json
 from .avanzamento import PROGRAMMI, SOGLIA, carica_programmi
 from .base import LOCK_SCRITTURA, riga_json, safe_path, scrivi_atomico
 from .studio import carica_studio, leggi_studio, salva_studio
+from .word import normalizza
 
 INFO = ("Programma di ogni materia, scritto anche dal portale. Chiave = cartella della materia. Per ogni argomento: nome, "
         "area, chiavi (parole cercate negli appunti; '*' finale = prefisso, es. 'iniettiv*'; se mancano si cerca il nome), "
@@ -125,6 +126,17 @@ def _rinomina_preparazione(materia: str, rinominati: dict):
             prep.pop(nome, None)
         prep.update(spostati)
     salva_studio(modifica)
+
+
+def rinomina_escluso(vecchio: str, nuovo: str):
+    """Un file rinominato che era in "escludi" resta escluso. Da chiamare sotto LOCK_SCRITTURA."""
+    materia = "/".join(vecchio.split("/")[:3])
+    vecchio, nuovo = vecchio[len(materia) + 1:], nuovo[len(materia) + 1:]
+    e_lui = lambda e: isinstance(e, str) and normalizza(e.strip("/")) == normalizza(vecchio)
+    if any(e_lui(e) for e in carica_programmi()[0].get(materia, {}).get("escludi", [])):
+        dati = _leggi()
+        dati[materia]["escludi"] = [nuovo if e_lui(e) else e for e in dati[materia]["escludi"]]
+        scrivi_atomico(PROGRAMMI, _formatta(dati))
 
 
 def api_programma(data: dict) -> dict:
