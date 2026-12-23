@@ -105,7 +105,7 @@ I calcoli pesanti (testo dei Word, avanzamento, descrizioni) sono in cache e si 
 
 ## Pagina
 
-`index.html` contiene solo l'HTML; lo stile è in `web/stile.css`. Gli script sono file normali, caricati in ordine, che condividono le variabili globali.
+`index.html` contiene solo l'HTML; lo stile è in `web/stile.css`, il logo in `web/logo.svg` e la sua versione per la scheda del browser in `web/icona.svg`. Gli script sono file normali, caricati in ordine, che condividono le variabili globali.
 
 | File | Compito |
 |---|---|

@@ -34,7 +34,7 @@ button { font: inherit; color: inherit; }
 
 /* Barra laterale */
 aside { width: 270px; flex-shrink: 0; background: var(--side); border-right: 1px solid var(--line); display: flex; flex-direction: column; }
-.brand { padding: 20px 20px 12px; font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 10px; padding: 20px 20px 12px; font-weight: 650; font-size: 17px; letter-spacing: -.01em; }
 .brand small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .search { margin: 0 14px 10px; position: relative; }
 .search input { width: 100%; padding: 9px 12px 9px 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--text); font: inherit; outline: none; }
@@ -443,7 +443,7 @@ main.entra > :nth-child(4) { animation-delay: .09s; } main.entra > :nth-child(n+
 /* Pagina del primo avvio (benvenuto.html) */
 .benvenuto { display: block; height: auto; overflow: auto; padding: 12vh 16px 40px; }
 .benvenuto main { max-width: 600px; margin: 0 auto; padding: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--ombra-su); }
-.benvenuto h1 { margin: 0 0 10px; font-size: 24px; }
+.benvenuto h1 { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; font-size: 24px; }
 .benvenuto p { overflow-wrap: anywhere; }
 @media (max-width: 660px) { .benvenuto { padding-top: 16px; } .benvenuto main { padding: 20px; } }
 .modulo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; margin-top: 12px; }

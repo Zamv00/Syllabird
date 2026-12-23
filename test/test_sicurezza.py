@@ -37,6 +37,11 @@ class Percorsi(Prova):
         for p in ("/web/../server.py", "/web/../../dati/x.md", "/web/js/niente.js"):
             self.assertEqual(self.chiama("GET", p)[0], 404, p)
 
+    def test_logo_e_icona(self):
+        for p in ("/web/logo.svg", "/web/icona.svg"):
+            codice, _, intestazioni = self.chiama("GET", p)
+            self.assertEqual((codice, intestazioni["Content-Type"]), (200, "image/svg+xml"), p)
+
 
 class Richieste(Prova):
     def test_host_diverso(self):

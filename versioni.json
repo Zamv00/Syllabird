@@ -2,6 +2,15 @@
   "_info": "Note di aggiornamento del portale, dalla più recente. La prima versione è quella attuale. 0.x = beta; la 1.0 la decide l'utente. Voci: testo oppure {\"testo\": ..., \"issue\": N}.",
   "versioni": [
     {
+      "versione": "0.33.0",
+      "data": "2026-12-23",
+      "titolo": "Il logo di Syllabird",
+      "aggiunte": [
+        { "testo": "Syllabird ha un logo suo, una S che è anche un uccellino, al posto dell'emoji: nella barra laterale, nel primo avvio e nella scheda del browser", "issue": 63 }
+      ],
+      "correzioni": []
+    },
+    {
       "versione": "0.32.0",
       "data": "2026-12-23",
       "titolo": "Syllabird in una repo sua",

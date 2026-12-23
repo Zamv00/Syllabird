@@ -16,7 +16,8 @@ from .cartella import PORTALE
 
 WEB = PORTALE / "web"
 FIRMA = "portale-universita"
-TIPI_WEB = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2"}
+TIPI_WEB = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".woff2": "font/woff2",
+            ".svg": "image/svg+xml"}
 
 # Un .docx o .pptx rovinato, protetto da password o annidato all'infinito
 ERRORI_OFFICE = (zipfile.BadZipFile, zlib.error, KeyError, ET.ParseError, EOFError, RuntimeError)
@@ -43,7 +44,7 @@ def _messaggio(e: Exception, altrimenti: str) -> str:
 
 
 def file_web(percorso: str):
-    """File di web/ (CSS e JS della pagina)."""
+    """File di web/ (CSS, JS e logo della pagina)."""
     p = (PORTALE / percorso.lstrip("/")).resolve()
     if WEB not in p.parents or not p.is_file() or p.suffix not in TIPI_WEB:
         raise NonTrovato
