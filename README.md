@@ -1,8 +1,8 @@
 # Syllabird
 
-Una pagina web locale per consultare e studiare gli appunti dell'università: Word, Markdown, PDF, slide ed esercizi, divisi per materia, con il programma del corso e quanto ne hai già coperto.
+Raccoglie gli appunti dell'università in una pagina web sul tuo PC: Word, PDF, slide, Markdown ed esercizi divisi per materia, con il programma del corso e quanto ne hai già coperto.
 
-Gira tutto sul tuo PC: niente account, niente cloud, niente da installare oltre a Python.
+È gratuita e non serve un account. È ancora in beta.
 
 ![Home: materie con avanzamento del programma, preparazione e prossime scadenze](screenshot/home.png)
 
@@ -14,68 +14,61 @@ Gira tutto sul tuo PC: niente account, niente cloud, niente da installare oltre 
 
 <sub>Materie, docenti e voti degli screenshot sono inventati.</sub>
 
-## Requisiti
+## Installazione
 
-- Python 3.7 o più recente, senza librerie aggiuntive
-- un browser
-- facoltativo: `gcc` per compilare ed eseguire gli esercizi in C (su Windows, ad esempio con MSYS2: `pacman -S mingw-w64-ucrt-x86_64-gcc`)
+### Windows
 
-## Avvio
+1. Installa [Python](https://www.python.org/downloads/) (3.7 o più recente). Durante l'installazione spunta "Add python.exe to PATH".
+2. Scarica [lo zip di Syllabird](https://github.com/Zamv00/Syllabird/archive/refs/heads/main.zip) ed estrailo.
+3. Fai doppio clic su `Avvia Syllabird.bat`. Se Windows mostra un avviso, scegli "Ulteriori informazioni" e poi "Esegui comunque".
 
-```
-git clone https://github.com/Zamv00/Syllabird.git
-cd Syllabird
-python server.py
-```
+### Mac e Linux
 
-Su Windows basta un doppio clic su `Avvia Syllabird.bat`.
+Scarica lo zip come sopra, apri il terminale nella cartella estratta e scrivi `python3 server.py`. I test automatici girano solo su Windows: se qualcosa non va, [segnalalo](https://github.com/Zamv00/Syllabird/issues).
 
-Il browser si apre da solo su <http://127.0.0.1:4765>. Se la porta è occupata o riservata da Windows, Syllabird ne usa un'altra (3765, 5765…) e la scrive nella sua finestra.
+### Primo avvio
 
-**Primo avvio:** Syllabird chiede la cartella dove tenere materie e appunti, e la crea se non esiste. Va scelta fuori dalla cartella dell'app, così aggiornare l'app non tocca i tuoi file. Dalla home vuota puoi aggiungere una **materia di esempio** per provarlo, e poi toglierla.
+Il browser si apre da solo e Syllabird chiede dove tenere i tuoi file: scegli una cartella fuori da quella dell'app. Per provarla subito, dalla home puoi aggiungere una **materia di esempio** e poi toglierla.
 
-**Cambiare cartella:** scrivi il nuovo percorso in `cartella-dati.txt` e riavvia.
+Per chiudere Syllabird chiudi la sua finestra, che su Windows parte ridotta a icona.
 
-## Come si organizzano i file
+### Aggiornamento
 
-Ogni materia è una cartella `Anno/Semestre/Materia/` dentro la cartella dei dati:
+Scarica di nuovo lo zip e, al primo avvio, indica la stessa cartella dei dati. Con git basta `git pull`.
+
+## Funzioni
+
+- **Materie** per anno e semestre, con CFU, scadenze (anche verso Google Calendar o `.ics`) e note rapide
+- **Visualizzatore** per Word, Markdown, PDF, slide `.pptx` e codice
+- **Ricerca** nel testo di appunti, PDF e slide
+- **Programma** del corso: incolli gli argomenti e vedi quali sono già negli appunti e quali ripassare
+- **Appunti Markdown** scritti nel portale, con formule, tabelle e immagini; anche convertiti da un Word
+- **Libretto** con medie, base di laurea e simulazione dei voti
+- **Ripasso con l'AI**, facoltativo: domande, riassunto e mappa concettuale, con una tua chiave di Gemini
+- **Esercizi in C** compilati ed eseguiti con un clic, se hai `gcc`
+- **Repository GitHub** collegati a una materia
+- **Backup** di tutto in uno zip
+
+Il tasto `?` mostra le scorciatoie da tastiera.
+
+## I tuoi file
+
+Ogni materia è una cartella normale, `Anno/Semestre/Materia`:
 
 ```
 Primo Anno/
 └── Primo Semestre/
     └── Fisica/
         ├── Cinematica.docx
-        ├── Dinamica.md
-        ├── Slide/
-        └── Esercizi/
-.dati/        materie, programmi, preparazione, scadenze, libretto
+        └── Slide/
 ```
 
-I file nuovi compaiono da soli. Le materie si creano anche dal portale.
+Puoi crearla dal portale o a mano, e i file che ci metti compaiono da soli. I dati del portale stanno accanto, in `.dati/`. Per cambiare cartella scrivi il nuovo percorso in `cartella-dati.txt` e riavvia.
 
-## Funzioni
+## Privacy
 
-- **Materie** raggruppate per anno e semestre, con colore, CFU, docente e scadenze (esportabili in Google Calendar o in un file `.ics`)
-- **Visualizzatore** per Word, Markdown, PDF, slide `.pptx`, codice e immagini, con indice e ricerca nel documento
-- **Appunti Markdown** scritti nel portale, con formule (KaTeX), tabelle, immagini incollate e salvataggio automatico; un Word si può convertire in Markdown
-- **Rinomina** di qualsiasi file della materia, senza perdere descrizione e ripassi
-- **Programma** di ogni materia: si scrive o si incolla l'elenco degli argomenti, e Syllabird mostra quali sono già negli appunti
-- **Preparazione** per argomento e lista di cosa ripassare
-- **Ricerca** in nomi, appunti, PDF e slide (tasto `/`)
-- **Note rapide** per materia, con le cose da fare
-- **Compila ed esegui** i file `.c`, con gli errori cliccabili
-- **Libretto** con media aritmetica e ponderata, base di laurea e simulazione dei voti
-- **Repository GitHub** di una materia, letti dalla pagina
-- **Ripasso con l'AI** (facoltativo, con una chiave di Gemini): domande, riassunto e mappa concettuale di un appunto
-- **Cestino** per gli appunti Markdown eliminati e **backup** di tutto in uno zip
-- Tema chiaro e scuro, scorciatoie da tastiera (tasto `?`), stampa degli appunti in PDF
+Il portale si apre solo da questo PC e i file restano lì. Se attivi il ripasso con l'AI, il testo dell'appunto che ripassi viene inviato a Gemini. La chiave di Gemini e il token di GitHub restano nel browser e vanno solo a quei servizi.
 
-## Privacy e sicurezza
+## Per chi sviluppa
 
-Il server risponde solo da questo PC (`127.0.0.1`) e non apre file eseguibili. La chiave di Gemini e il token di GitHub restano nel browser e vanno solo a quei servizi. Syllabird non cancella mai Word, slide o codice.
-
-Com'è fatta l'app: [ARCHITECTURE.md](ARCHITECTURE.md).
-
-## Licenza
-
-[MIT](LICENSE). KaTeX, in `web/katex/`, ha la sua licenza MIT.
+Com'è fatta l'app: [ARCHITECTURE.md](ARCHITECTURE.md). Licenza [MIT](LICENSE), come KaTeX in `web/katex/`.
